@@ -5,7 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class Refill extends Model
 {
@@ -26,25 +28,42 @@ class Refill extends Model
 
     protected $fillable = [
         'name',
-        'is_active',
         'sort_order',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'is_active' => 'boolean',
-        ];
-    }
 
     public function orders(): HasMany
     {
         return $this->hasMany(RefillOrder::class);
     }
 
-    public function scopeActive(Builder $query): Builder
+    public function fragranceNotes(): BelongsToMany
     {
-        return $query->where('is_active', true);
+        return $this->belongsToMany(FragranceNote::class)->withPivot('position')->withTimestamps();
+    }
+
+    /**
+     * Notes grouped by their olfactive position for this refill fragrance.
+     */
+    public function notesByPosition(string $position): Collection
+    {
+        return $this->fragranceNotes
+            ->filter(fn (FragranceNote $note) => $note->pivot->position === $position)
+            ->values();
+    }
+
+    public function topNotes(): Collection
+    {
+        return $this->notesByPosition('top');
+    }
+
+    public function heartNotes(): Collection
+    {
+        return $this->notesByPosition('heart');
+    }
+
+    public function baseNotes(): Collection
+    {
+        return $this->notesByPosition('base');
     }
 
     public function scopeOrdered(Builder $query): Builder

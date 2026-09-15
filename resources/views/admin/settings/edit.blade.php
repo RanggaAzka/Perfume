@@ -20,23 +20,13 @@
 
                 <div class="grid gap-6 sm:grid-cols-2">
                     <div>
-                        <label for="site_name" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Nama Brand / Website</label>
-                        <input type="text" name="site_name" id="site_name" value="{{ old('site_name', $settings->site_name) }}"
-                               placeholder="{{ config('app.name') }}"
-                               class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition">
-                        @error('site_name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div>
                         <label for="contact_email" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Email Resmi Customer Service</label>
                         <input type="email" name="contact_email" id="contact_email" value="{{ old('contact_email', $settings->contact_email) }}"
                                placeholder="concierge@perfu.me"
                                class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition">
                         @error('contact_email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
-                </div>
 
-                <div class="grid gap-6 sm:grid-cols-2">
                     <div>
                         <label for="contact_phone" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Nomor Telepon / Hotline</label>
                         <input type="text" name="contact_phone" id="contact_phone" value="{{ old('contact_phone', $settings->contact_phone) }}"
@@ -44,22 +34,25 @@
                                class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition">
                         @error('contact_phone') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
-
-                    <div>
-                        <label for="store_hours" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Jam Operasional Toko</label>
-                        <input type="text" name="store_hours" id="store_hours" value="{{ old('store_hours', $settings->store_hours) }}"
-                               placeholder="Senin–Minggu, 10:00–21:00 WIB"
-                               class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition">
-                        @error('store_hours') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
                 </div>
 
-                <div>
-                    <label for="address" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Alamat Butik / Offline Store</label>
-                    <input type="text" name="address" id="address" value="{{ old('address', $settings->address) }}"
-                           placeholder="Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan"
-                           class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition">
-                    @error('address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                <div class="grid gap-6 sm:grid-cols-2">
+                    <div>
+                        <label for="store_hours" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Jam Operasional Toko</label>
+                        <textarea name="store_hours" id="store_hours" rows="3"
+                                  placeholder="Senin – Sabtu: 09:00 – 21:00 WIB&#10;Minggu: Tutup"
+                                  class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition leading-relaxed">{{ old('store_hours', $settings->store_hours) }}</textarea>
+                        <p class="mt-1 text-[11px] text-[#111111]/40 font-sans">Dapat ditulis beberapa baris (tekan Enter untuk baris baru).</p>
+                        @error('store_hours') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label for="address" class="block text-xs uppercase tracking-widest text-[#111111]/50 font-medium">Alamat Butik / Offline Store</label>
+                        <textarea name="address" id="address" rows="3"
+                                  placeholder="Jl. Lingkar Dramaga RT 03/04, Desa Dramaga, Kec. Dramaga, Kab. Bogor"
+                                  class="mt-1.5 w-full border border-[#111111]/20 bg-[#f7f7f5] px-4 py-3 text-xs text-[#111111] focus:border-[#111111] focus:bg-white focus:outline-none transition leading-relaxed">{{ old('address', $settings->address) }}</textarea>
+                        @error('address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
                 </div>
 
                 <div class="grid gap-6 sm:grid-cols-2">

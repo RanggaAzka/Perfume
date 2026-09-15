@@ -119,7 +119,7 @@ class CartService
             return Product::active()->whereKey($id)->exists();
         }
 
-        return Refill::active()->whereKey($id)->exists()
+        return Refill::whereKey($id)->exists()
             && Refill::priceFor((int) $bottleSize) !== null;
     }
 
@@ -149,7 +149,7 @@ class CartService
             ];
         }
 
-        $refill = Refill::active()->whereKey($id)->first();
+        $refill = Refill::whereKey($id)->first();
         $unitPrice = Refill::priceFor((int) $size);
         $available = $refill !== null && $unitPrice !== null;
 

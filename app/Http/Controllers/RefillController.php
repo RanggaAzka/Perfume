@@ -9,7 +9,7 @@ class RefillController extends Controller
 {
     public function index(): View
     {
-        $refills = Refill::active()->ordered()->get();
+        $refills = Refill::ordered()->with('fragranceNotes')->get();
 
         $grouped = $refills
             ->groupBy(fn (Refill $refill) => strtoupper(substr($refill->name, 0, 1)))

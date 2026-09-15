@@ -6,16 +6,17 @@
     <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <form method="GET" class="flex flex-wrap items-center gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama refill aroma..."
-                   class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition min-w-[200px]">
-            <select name="status" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition">
-                <option value="">Semua Status</option>
-                <option value="active" @selected(request('status') === 'active')>Active Only</option>
-                <option value="inactive" @selected(request('status') === 'inactive')>Inactive Only</option>
+                   class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition min-w-[220px]">
+            <select name="note" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition cursor-pointer">
+                <option value="">Semua Fragrance Notes</option>
+                @foreach ($allNotes as $note)
+                    <option value="{{ $note->id }}" @selected(request('note') == $note->id)>Note: {{ $note->name }}</option>
+                @endforeach
             </select>
             <button type="submit" class="bg-[#111111] text-white hover:bg-[#b79a5a] px-4 py-2.5 text-xs uppercase tracking-widest transition">
-                Filter
+                Cari
             </button>
-            @if (request('search') || request('status'))
+            @if (request('search') || request('note'))
                 <a href="{{ route('admin.refills.index') }}" class="text-xs text-[#111111]/50 hover:text-[#111111] underline">Reset</a>
             @endif
         </form>
@@ -31,7 +32,7 @@
             <thead>
                 <tr class="bg-[#f7f7f5] text-left text-[11px] uppercase tracking-widest text-[#111111]/50 font-medium">
                     <th class="px-6 py-4">Nama Aroma Refill</th>
-                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4">Fragrance Notes</th>
                     <th class="px-6 py-4">Total Permintaan / Order</th>
                     <th class="px-6 py-4 text-right">Aksi</th>
                 </tr>
@@ -41,9 +42,16 @@
                     <tr class="hover:bg-[#f7f7f5]/60 transition">
                         <td class="px-6 py-4 font-serif text-lg text-[#111111] font-normal">{{ $refill->name }}</td>
                         <td class="px-6 py-4">
-                            <span class="inline-block px-2.5 py-1 text-[10px] uppercase tracking-widest font-medium rounded-full {{ $refill->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-500' }}">
-                                {{ $refill->is_active ? 'Active' : 'Inactive' }}
-                            </span>
+                            <div class="flex flex-wrap gap-1.5 max-w-sm">
+                                @forelse ($refill->fragranceNotes as $note)
+                                    <span class="inline-flex items-center px-2 py-0.5 text-[10px] uppercase tracking-wider font-sans bg-[#f7f7f5] border border-[#111111]/15 text-[#111111] rounded">
+                                        {{ $note->name }}
+                                        <span class="ml-1 text-[9px] text-[#b79a5a] font-semibold">({{ ucfirst($note->pivot->position) }})</span>
+                                    </span>
+                                @empty
+                                    <span class="text-xs text-[#111111]/40 font-light italic">Belum ada notes</span>
+                                @endforelse
+                            </div>
                         </td>
                         <td class="px-6 py-4 text-xs text-[#111111]/70 font-medium">
                             {{ $refill->orders_count }} pesanan

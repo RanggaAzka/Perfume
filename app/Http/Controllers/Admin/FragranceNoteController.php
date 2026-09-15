@@ -7,13 +7,28 @@ use App\Http\Requests\StoreFragranceNoteRequest;
 use App\Http\Requests\UpdateFragranceNoteRequest;
 use App\Models\FragranceNote;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class FragranceNoteController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $notes = FragranceNote::withCount('products')->orderBy('name')->paginate(15);
+        $notes = FragranceNote::query()
+            ->when($request->filled('search'), fn ($q) => $q->where('name', 'like', '%' . $request->string('search') . '%'))
+            ->when($request->filled('usage'), function ($q) use ($request) {
+                match ($request->string('usage')->toString()) {
+                    'products' => $q->has('products'),
+                    'refills' => $q->has('refills'),
+                    'both' => $q->has('products')->has('refills'),
+                    'unused' => $q->doesntHave('products')->doesntHave('refills'),
+                    default => null,
+                };
+            })
+            ->withCount(['products', 'refills'])
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.fragrance-notes.index', compact('notes'));
     }

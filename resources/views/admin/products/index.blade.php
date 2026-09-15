@@ -6,14 +6,14 @@
     <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <form method="GET" class="flex flex-wrap items-center gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau aroma..."
-                   class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition min-w-[200px]">
-            <select name="status" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition">
+                   class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition min-w-[220px]">
+            <select name="status" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition cursor-pointer">
                 <option value="">Semua Status</option>
                 <option value="active" @selected(request('status') === 'active')>Active Only</option>
                 <option value="inactive" @selected(request('status') === 'inactive')>Inactive Only</option>
             </select>
             <button type="submit" class="bg-[#111111] text-white hover:bg-[#b79a5a] px-4 py-2.5 text-xs uppercase tracking-widest transition">
-                Filter
+                Cari
             </button>
             @if (request('search') || request('status'))
                 <a href="{{ route('admin.products.index') }}" class="text-xs text-[#111111]/50 hover:text-[#111111] underline">Reset</a>

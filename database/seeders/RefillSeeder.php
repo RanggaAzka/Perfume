@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\FragranceNote;
 use App\Models\Refill;
 use Illuminate\Database\Seeder;
 
@@ -36,11 +37,23 @@ class RefillSeeder extends Seeder
             'Wood Sage & Sea Salt',
         ];
 
+        $notes = FragranceNote::all();
+
         foreach ($names as $index => $name) {
-            Refill::updateOrCreate(
+            $refill = Refill::updateOrCreate(
                 ['name' => $name],
-                ['is_active' => true, 'sort_order' => $index + 1]
+                ['sort_order' => $index + 1]
             );
+
+            if ($notes->isNotEmpty() && $refill->fragranceNotes()->count() === 0) {
+                $sampleNotes = $notes->random(min(rand(2, 3), $notes->count()));
+                $sync = [];
+                $positions = ['top', 'heart', 'base'];
+                foreach ($sampleNotes->values() as $idx => $note) {
+                    $sync[$note->id] = ['position' => $positions[$idx % 3]];
+                }
+                $refill->fragranceNotes()->sync($sync);
+            }
         }
     }
 }

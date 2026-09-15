@@ -14,7 +14,7 @@ class DashboardController extends Controller
     {
         $totalProducts = Product::count();
         $activeProducts = Product::where('is_active', true)->count();
-        $refillCount = Refill::active()->count();
+        $refillCount = Refill::count();
         $unreadMessages = ContactMessage::where('is_read', false)->count();
 
         $recentProducts = Product::latest()->take(5)->get();

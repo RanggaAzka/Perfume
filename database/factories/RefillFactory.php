@@ -16,7 +16,6 @@ class RefillFactory extends Factory
     {
         return [
             'name' => ucfirst(fake()->unique()->words(2, true)),
-            'is_active' => true,
             'sort_order' => fake()->numberBetween(1, 50),
         ];
     }

@@ -14,6 +14,15 @@ class ContactMessageController extends Controller
     public function index(Request $request): View
     {
         $messages = ContactMessage::query()
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $search = $request->string('search');
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('message', 'like', "%{$search}%");
+                });
+            })
             ->when($request->filled('status'), function ($q) use ($request) {
                 $q->where('is_read', $request->input('status') === 'read');
             })

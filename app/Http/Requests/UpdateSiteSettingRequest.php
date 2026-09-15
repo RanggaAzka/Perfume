@@ -14,7 +14,6 @@ class UpdateSiteSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'site_name' => ['nullable', 'string', 'max:255'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'contact_phone' => ['nullable', 'string', 'max:50'],
             'instagram_url' => ['nullable', 'url', 'max:255'],

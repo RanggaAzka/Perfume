@@ -16,7 +16,10 @@ class UpdateRefillRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', Rule::unique('refills', 'name')->ignore($this->route('refill'))],
-            'is_active' => ['sometimes', 'boolean'],
+            'fragrance_notes' => ['nullable', 'array'],
+            'fragrance_notes.*' => ['exists:fragrance_notes,id'],
+            'fragrance_note_positions' => ['nullable', 'array'],
+            'fragrance_note_positions.*' => ['in:top,heart,base'],
         ];
     }
 }

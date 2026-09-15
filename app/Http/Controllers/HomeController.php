@@ -13,7 +13,7 @@ class HomeController extends Controller
     {
         $featuredProducts = Product::active()->ordered()->with('fragranceNotes')->take(4)->get();
         $signatureNotes = FragranceNote::withCount('products')->orderByDesc('products_count')->take(6)->get();
-        $refillPreview = Refill::active()->ordered()->take(12)->get();
+        $refillPreview = Refill::ordered()->take(12)->get();
 
         return view('home', compact('featuredProducts', 'signatureNotes', 'refillPreview'));
     }

@@ -42,7 +42,7 @@ class CartController extends Controller
                 return back()->with('error', 'Produk tidak tersedia saat ini.');
             }
         } else {
-            $refill = Refill::active()->where('name', $data['refill_name'])->first();
+            $refill = Refill::where('name', $data['refill_name'])->first();
 
             if (! $refill) {
                 return back()->with('error', 'Aroma refill tidak ditemukan.');

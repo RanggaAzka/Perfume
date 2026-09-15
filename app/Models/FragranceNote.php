@@ -26,4 +26,9 @@ class FragranceNote extends Model
     {
         return $this->belongsToMany(Product::class)->withPivot('position')->withTimestamps();
     }
+
+    public function refills(): BelongsToMany
+    {
+        return $this->belongsToMany(Refill::class)->withPivot('position')->withTimestamps();
+    }
 }

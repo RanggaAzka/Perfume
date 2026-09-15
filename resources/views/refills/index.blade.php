@@ -139,13 +139,24 @@
                                     <li>
                                         <button type="button"
                                                 data-refill="{{ $refill->name }}"
-                                                class="refill-option group w-full text-left p-2.5 border border-transparent hover:border-[#111111]/10 hover:bg-[#f7f7f5] transition-all duration-200 flex items-center justify-between">
-                                            <span class="font-serif text-base sm:text-lg text-[#111111] group-hover:text-[#b79a5a] transition">
-                                                {{ $refill->name }}
-                                            </span>
-                                            <span class="text-[11px] text-[#111111]/30 group-hover:text-[#b79a5a] font-sans font-light opacity-0 group-hover:opacity-100 transition">
-                                                Pilih &rarr;
-                                            </span>
+                                                class="refill-option group w-full text-left p-3 border border-transparent hover:border-[#111111]/10 hover:bg-[#f7f7f5] transition-all duration-200 flex flex-col justify-between gap-2">
+                                            <div class="flex items-center justify-between w-full">
+                                                <span class="font-serif text-base sm:text-lg text-[#111111] group-hover:text-[#b79a5a] transition">
+                                                    {{ $refill->name }}
+                                                </span>
+                                                <span class="text-[11px] text-[#111111]/30 group-hover:text-[#b79a5a] font-sans font-light opacity-0 group-hover:opacity-100 transition">
+                                                    Pilih &rarr;
+                                                </span>
+                                            </div>
+                                            @if ($refill->fragranceNotes->isNotEmpty())
+                                                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                                                    @foreach ($refill->fragranceNotes as $note)
+                                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] uppercase tracking-wider font-sans bg-white border border-[#111111]/10 text-[#111111]/70 group-hover:border-[#b79a5a]/40 group-hover:text-[#111111] transition">
+                                                            {{ $note->name }}
+                                                        </span>
+                                                    @endforeach
+                                                </div>
+                                            @endif
                                         </button>
                                     </li>
                                 @endforeach

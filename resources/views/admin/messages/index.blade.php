@@ -5,7 +5,9 @@
 @section('content')
     <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <form method="GET" class="flex flex-wrap items-center gap-3">
-            <select name="type" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari pesan, nama, no HP..."
+                   class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition min-w-[220px]">
+            <select name="type" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition cursor-pointer">
                 <option value="">Semua Kategori Pesan</option>
                 @foreach ([
                     \App\Models\ContactMessage::TYPE_CONTACT => 'Direct Contact',
@@ -16,13 +18,16 @@
                     <option value="{{ $type }}" @selected(request('type') === $type)>{{ $label }}</option>
                 @endforeach
             </select>
-            <select name="status" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition">
+            <select name="status" onchange="this.form.submit()" class="border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none transition cursor-pointer">
                 <option value="">Semua Status</option>
                 <option value="unread" @selected(request('status') === 'unread')>Unread (Belum Dibaca)</option>
                 <option value="read" @selected(request('status') === 'read')>Read (Sudah Dibaca)</option>
             </select>
-            @if (request('type') || request('status'))
-                <a href="{{ route('admin.messages.index') }}" class="text-xs text-[#111111]/50 hover:text-[#111111] underline">Reset Filter</a>
+            <button type="submit" class="bg-[#111111] text-white hover:bg-[#b79a5a] px-4 py-2.5 text-xs uppercase tracking-widest transition">
+                Cari
+            </button>
+            @if (request('search') || request('type') || request('status'))
+                <a href="{{ route('admin.messages.index') }}" class="text-xs text-[#111111]/50 hover:text-[#111111] underline">Reset</a>
             @endif
         </form>
     </div>

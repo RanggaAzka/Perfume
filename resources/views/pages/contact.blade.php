@@ -54,7 +54,7 @@
                 <div>
                     <span class="text-[11px] font-sans font-medium uppercase tracking-widest text-[#111111]/40">Studio Location</span>
                     <p class="mt-2 text-xs sm:text-sm text-[#111111] font-sans leading-relaxed">
-                        {{ $siteSettings?->address ?: 'Jl. Lingkar Desa Dramaga RT 03 / 04, Desa Dramaga, Kec. Dramaga, Kab. Bogor, Jawa Barat 16680' }}
+                        {!! nl2br(e($siteSettings?->address ?: 'Jl. Lingkar Desa Dramaga RT 03 / 04, Desa Dramaga, Kec. Dramaga, Kab. Bogor, Jawa Barat 16680')) !!}
                     </p>
                 </div>
 
@@ -70,9 +70,7 @@
                 <div class="border-t border-[#111111]/10 pt-5">
                     <span class="text-[11px] font-sans font-medium uppercase tracking-widest text-[#111111]/40">Studio Hours</span>
                     <p class="mt-2 text-xs sm:text-sm text-[#111111] font-sans leading-relaxed">
-                        {{ $siteSettings?->store_hours ?: 'Senin – Sabtu: 09:00 – 21:00 WIB' }}
-                        <br>
-                        <span class="text-[#111111]/50">Minggu: Tutup / Berdasarkan Janji Temu</span>
+                        {!! nl2br(e($siteSettings?->store_hours ?: "Senin – Sabtu: 09:00 – 21:00 WIB\nMinggu: Tutup / Berdasarkan Janji Temu")) !!}
                     </p>
                 </div>
 
